@@ -1,158 +1,80 @@
-let display = document.getElementById('display');
-let currentInput = '0';
-let memoryValue = 0;  // 新增記憶變數
-
-let display = document.getElementById('display');
-let currentInput = '0';
+const display = document.getElementById("display");
+let currentInput = "0";
+let memoryValue = 0;
 
 function updateDisplay() {
-    display.textContent = currentInput;
+  display.textContent = currentInput;
 }
-
+function showError() {
+  currentInput = "Error";
+  updateDisplay();
+}
+function evaluateInput() {
+  if (!/^[0-9+*/().\s-]+$/.test(currentInput)) throw new Error("Invalid expression");
+  const result = Function('"use strict"; return (' + currentInput + ')')();
+  if (!Number.isFinite(result)) throw new Error("Invalid result");
+  return result;
+}
 function appendToDisplay(value) {
-    if (currentInput === '0' && value !== '.') {
-        currentInput = value;
-    } else {
-        currentInput += value;
-    }
-    updateDisplay();
+  if (currentInput === "Error") currentInput = "0";
+  if (currentInput === "0" && value !== ".") currentInput = value;
+  else currentInput += value;
+  updateDisplay();
 }
-
 function clearDisplay() {
-    currentInput = '0';
-    updateDisplay();
+  currentInput = "0";
+  updateDisplay();
 }
-
 function deleteLast() {
-    if (currentInput.length > 1) {
-        currentInput = currentInput.slice(0, -1);
-    } else {
-        currentInput = '0';
-    }
-    updateDisplay();
+  currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
+  updateDisplay();
 }
-
 function calculate() {
-    try {
-        currentInput = eval(currentInput).toString();
-        updateDisplay();
-    } catch (error) {
-        currentInput = 'Error';
-        updateDisplay();
-        setTimeout(() => {
-            currentInput = '0';
-            updateDisplay();
-        }, 1500);
-    }
+  try { currentInput = String(evaluateInput()); updateDisplay(); }
+  catch (error) { showError(); }
 }
-function calculatePercentage() {
-    try {
-        currentInput = (eval(currentInput) / 100).toString();
-        updateDisplay();
-    } catch (error) {
-        currentInput = 'Error';
-        updateDisplay();
-        setTimeout(() => {
-            currentInput = '0';
-            updateDisplay();
-        }, 1500);
-    }
-}
-function memoryAdd() {
-    try {
-        let currentValue = eval(currentInput);
-        memoryValue += currentValue;
-        console.log('Memory:', memoryValue);
-        // 可選：顯示提示
-        showMemoryIndicator();
-    } catch (error) {
-        console.error('Memory add error:', error);
-    }
-}
-
-function memorySubtract() {
-    try {
-        let currentValue = eval(currentInput);
-        memoryValue -= currentValue;
-        console.log('Memory:', memoryValue);
-        showMemoryIndicator();
-    } catch (error) {
-        console.error('Memory subtract error:', error);
-    }
-}
-
-function memoryRecall() {
-    currentInput = memoryValue.toString();
-    updateDisplay();
-}
-
-function memoryClear() {
-    memoryValue = 0;
-    console.log('Memory cleared');
-    hideMemoryIndicator();
-}
-
-// 可選：顯示記憶指示器
-function showMemoryIndicator() {
-    display.style.borderLeft = '5px solid #ff9800';
-}
-
-function hideMemoryIndicator() {
-    display.style.borderLeft = 'none';
-}
-function scientificCalc(operation) {
-    try {
-        let value = eval(currentInput);
-        let result;
-        
-        switch(operation) {
-            case 'sin':
-                result = Math.sin(value * Math.PI / 180);
-                break;
-            case 'cos':
-                result = Math.cos(value * Math.PI / 180);
-                break;
-            case 'tan':
-                result = Math.tan(value * Math.PI / 180);
-                break;
-            case 'log':
-                result = Math.log10(value);
-                break;
-            case 'sqrt':
-                result = Math.sqrt(value);
-                break;
-            case 'pow':
-                result = Math.pow(value, 2);
-                break;
-            default:
-                result = value;
-        }
-        
-        currentInput = result.toString();
-        updateDisplay();
-    } catch (error) {
-        currentInput = 'Error';
-        updateDisplay();
-        setTimeout(() => {
-            currentInput = '0';
-            updateDisplay();
-        }, 1500);
-    }
-}
-
 function calculatePercentage() {
   try { currentInput = String(evaluateInput() / 100); updateDisplay(); }
-  catch (error) { currentInput = "Error"; updateDisplay(); }
+  catch (error) { showError(); }
 }
-
-let memoryValue = 0;
 function memoryAdd() {
   try { memoryValue += evaluateInput(); display.classList.add("memory-active"); }
-  catch (error) { currentInput = "Error"; updateDisplay(); }
+  catch (error) { showError(); }
 }
 function memorySubtract() {
   try { memoryValue -= evaluateInput(); display.classList.add("memory-active"); }
-  catch (error) { currentInput = "Error"; updateDisplay(); }
+  catch (error) { showError(); }
 }
-function memoryRecall() { currentInput = String(memoryValue); updateDisplay(); }
-function memoryClear() { memoryValue = 0; display.classList.remove("memory-active"); }
+function memoryRecall() {
+  currentInput = String(memoryValue);
+  updateDisplay();
+}
+function memoryClear() {
+  memoryValue = 0;
+  display.classList.remove("memory-active");
+}
+function applyScientificOp() {
+  const select = document.getElementById("scientificOp");
+  const operation = select.value;
+  if (!operation) return;
+  try {
+    const value = evaluateInput();
+    let result;
+    switch (operation) {
+      case "sin": result = Math.sin(value * Math.PI / 180); break;
+      case "cos": result = Math.cos(value * Math.PI / 180); break;
+      case "tan": result = Math.tan(value * Math.PI / 180); break;
+      case "log": result = Math.log10(value); break;
+      case "sqrt": result = Math.sqrt(value); break;
+      case "pow": result = Math.pow(value, 2); break;
+      default: result = value;
+    }
+    if (!Number.isFinite(result)) throw new Error("Invalid result");
+    currentInput = String(result);
+    updateDisplay();
+  } catch (error) {
+    showError();
+  } finally {
+    select.value = "";
+  }
+}

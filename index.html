@@ -1,56 +1,57 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>簡易計算機</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡易計算機</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display" id="display">0</div>
-        <div class="memory-buttons">
-        <button onclick="memoryAdd()" class="memory-btn">M+</button>
-        <button onclick="memorySubtract()" class="memory-btn">M-</button>
-        <button onclick="memoryRecall()" class="memory-btn">MR</button>
-        <button onclick="memoryClear()" class="memory-btn">MC</button>
-    </div>
-        <div class="buttons">
-            <button onclick="clearDisplay()">C</button>
-            <button onclick="calculatePercentage()">%</button>
-            <button onclick="appendToDisplay('/')">/</button>
-            <button onclick="appendToDisplay('*')">*</button>
-            <button onclick="deleteLast()">←</button>
-            
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button onclick="appendToDisplay('-')">-</button>
-            
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button onclick="appendToDisplay('+')">+</button>
-            
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button onclick="calculate()" class="equals">=</button>
-            
-            <button onclick="appendToDisplay('0')" class="zero">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  <main class="calculator" aria-label="簡易計算機">
+    <h1>簡易計算機</h1>
+    <div class="display" id="display" aria-live="polite">0</div>
+
+    <section class="memory-buttons" aria-label="記憶功能">
+      <button class="memory-btn" onclick="memoryAdd()">M+</button>
+      <button class="memory-btn" onclick="memorySubtract()">M-</button>
+      <button class="memory-btn" onclick="memoryRecall()">MR</button>
+      <button class="memory-btn" onclick="memoryClear()">MC</button>
+    </section>
+
+    <label class="scientific-label" for="scientificOp">科學計算</label>
+    <select id="scientificOp" class="scientific-select" onchange="applyScientificOp()">
+      <option value="">選擇功能…</option>
+      <option value="sin">sin（正弦，角度）</option>
+      <option value="cos">cos（餘弦，角度）</option>
+      <option value="tan">tan（正切，角度）</option>
+      <option value="log">log（常用對數）</option>
+      <option value="sqrt">√（平方根）</option>
+      <option value="pow">x²（平方）</option>
+    </select>
+
+    <section class="buttons" aria-label="計算機按鈕">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="calculatePercentage()">%</button>
+      <button onclick="appendToDisplay('/')">÷</button>
+      <button onclick="appendToDisplay('*')">×</button>
+      <button onclick="deleteLast()">←</button>
+      <button onclick="appendToDisplay('7')">7</button>
+      <button onclick="appendToDisplay('8')">8</button>
+      <button onclick="appendToDisplay('9')">9</button>
+      <button onclick="appendToDisplay('-')">−</button>
+      <button onclick="appendToDisplay('4')">4</button>
+      <button onclick="appendToDisplay('5')">5</button>
+      <button onclick="appendToDisplay('6')">6</button>
+      <button onclick="appendToDisplay('+')">+</button>
+      <button onclick="appendToDisplay('1')">1</button>
+      <button onclick="appendToDisplay('2')">2</button>
+      <button onclick="appendToDisplay('3')">3</button>
+      <button class="equals" onclick="calculate()">=</button>
+      <button class="zero" onclick="appendToDisplay('0')">0</button>
+      <button onclick="appendToDisplay('.')">.</button>
+    </section>
+    <p class="hint">科學計算使用角度制；記憶功能可累加、減去、讀取與清除數值。</p>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
-<div class="scientific-buttons">
-        <button onclick="scientificCalc('sin')">sin</button>
-        <button onclick="scientificCalc('cos')">cos</button>
-        <button onclick="scientificCalc('tan')">tan</button>
-        <button onclick="scientificCalc('log')">log</button>
-        <button onclick="scientificCalc('sqrt')">√</button>
-        <button onclick="scientificCalc('pow')">x²</button>
-    </div>
-    
-    <div class="buttons

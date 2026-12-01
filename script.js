@@ -32,7 +32,19 @@ function deleteLast() {
     updateDisplay();
 }
 
-// BUG DEMO: calculate() was temporarily removed.
+function calculate() {
+    try {
+        currentInput = eval(currentInput).toString();
+        updateDisplay();
+    } catch (error) {
+        currentInput = 'Error';
+        updateDisplay();
+        setTimeout(() => {
+            currentInput = '0';
+            updateDisplay();
+        }, 1500);
+    }
+}
 function calculatePercentage() {
     try {
         currentInput = (eval(currentInput) / 100).toString();

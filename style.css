@@ -1,114 +1,36 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    font-family: 'Arial', sans-serif;
+  margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: Arial, "Noto Sans TC", sans-serif;
 }
-
 .calculator {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    width: 320px;
+  width: min(100%, 380px); padding: 22px; background: #fff; border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.25);
 }
-
+h1 { margin: 0 0 14px; text-align: center; font-size: 1.35rem; color: #263238; }
 .display {
-    background: #222;
-    color: #fff;
-    font-size: 2em;
-    padding: 20px;
-    text-align: right;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    min-height: 60px;
-    word-wrap: break-word;
+  min-height: 68px; margin-bottom: 12px; padding: 16px; overflow-wrap: anywhere;
+  border-radius: 8px; background: #222; color: #fff; text-align: right; font-size: 2rem;
 }
-
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
+.memory-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+button, select { font: inherit; }
 button {
-    padding: 20px;
-    font-size: 1.2em;
-    border: none;
-    background: #ADD8E6;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s;
+  min-height: 52px; padding: 12px 8px; border: 0; border-radius: 7px;
+  background: #e3f2fd; color: #17324d; cursor: pointer; transition: background .15s, transform .15s;
 }
-
-button:hover {
-    background: #d0d7de;
+button:hover { background: #bbdefb; }
+button:active { transform: scale(.96); }
+.memory-btn { min-height: 42px; padding: 8px; background: #ff9800; color: #fff; font-weight: 700; }
+.memory-btn:hover { background: #f57c00; }
+.scientific-label { display: block; margin: 0 0 6px; color: #37474f; font-weight: 700; }
+.scientific-select {
+  width: 100%; margin-bottom: 12px; padding: 12px; border: 0; border-radius: 7px;
+  background: #4caf50; color: #fff; cursor: pointer;
 }
-
-button:active {
-    transform: scale(0.95);
-}
-
-.equals {
-    background: #667eea;
-    color: white;
-    grid-row: span 2;
-}
-
-.equals:hover {
-    background: #5568d3;
-}
-
-.zero {
-    grid-column: span 2;
-}
-.memory-buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.memory-btn {
-    padding: 15px;
-    font-size: 1em;
-    background: #ff9800;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.memory-btn:hover {
-    background: #f57c00;
-}
-
-.memory-btn:active {
-    transform: scale(0.95);
-}
-.scientific-buttons {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.scientific-buttons button {
-    padding: 12px 8px;
-    font-size: 0.9em;
-    background: #4caf50;
-    color: white;
-}
-
-.scientific-buttons button:hover {
-    background: #45a049;
-}
+.scientific-select option { background: #fff; color: #222; }
+.buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.equals { grid-row: span 2; background: #2196f3; color: #fff; }
+.equals:hover { background: #1976d2; }
+.zero { grid-column: span 2; }
+.hint { margin: 14px 0 0; color: #607d8b; font-size: .82rem; line-height: 1.5; }

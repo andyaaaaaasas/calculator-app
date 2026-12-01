@@ -139,3 +139,8 @@ function scientificCalc(operation) {
         }, 1500);
     }
 }
+
+function calculatePercentage() {
+  try { currentInput = String(evaluateInput() / 100); updateDisplay(); }
+  catch (error) { currentInput = "Error"; updateDisplay(); }
+}

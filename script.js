@@ -144,3 +144,15 @@ function calculatePercentage() {
   try { currentInput = String(evaluateInput() / 100); updateDisplay(); }
   catch (error) { currentInput = "Error"; updateDisplay(); }
 }
+
+let memoryValue = 0;
+function memoryAdd() {
+  try { memoryValue += evaluateInput(); display.classList.add("memory-active"); }
+  catch (error) { currentInput = "Error"; updateDisplay(); }
+}
+function memorySubtract() {
+  try { memoryValue -= evaluateInput(); display.classList.add("memory-active"); }
+  catch (error) { currentInput = "Error"; updateDisplay(); }
+}
+function memoryRecall() { currentInput = String(memoryValue); updateDisplay(); }
+function memoryClear() { memoryValue = 0; display.classList.remove("memory-active"); }

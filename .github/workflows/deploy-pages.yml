@@ -1,4 +1,4 @@
-name: Deploy calculator to GitHub Pages
+name: Deploy personal portfolio to GitHub Pages
 
 on:
   push:

@@ -20,3 +20,14 @@
 .highschool-card p{color:var(--muted);font-size:.92rem;margin:0}
 .highschool-note{max-width:1120px;margin:22px 0 0;color:#426487;font-weight:700}
 @media(max-width:760px){.highschool-grid{grid-template-columns:1fr}.highschool-card{padding:22px}}
+
+/* High-school photo memories: keep each original photo uncropped */
+.memory-gallery-heading{max-width:1120px;margin:42px 0 20px}
+.memory-gallery-heading h3{font-size:1.45rem;color:var(--navy);margin:0 0 6px}
+.memory-gallery-heading>p:last-child{color:var(--muted);margin:0}
+.memory-photo-grid{max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.memory-photo-card{margin:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #183a6008}
+.memory-photo-card img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:#eef4fa}
+.memory-photo-card figcaption{padding:11px 14px;color:#426487;font-size:.82rem;font-weight:700}
+@media(max-width:900px){.memory-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.memory-photo-grid{grid-template-columns:1fr}.memory-photo-card img{max-height:none}}

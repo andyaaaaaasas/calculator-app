@@ -10,3 +10,13 @@
 .gallery-caption span{font-size:.7rem;letter-spacing:2px;font-weight:800;opacity:.9}
 .gallery-caption strong{font-size:1.1rem}
 @media(max-width:760px){.gallery-card{min-height:230px}.timeline-photo{max-height:300px}}
+
+/* High school memories */
+.highschool-section{background:#f8fbff;max-width:none;padding-left:max(8vw,24px);padding-right:max(8vw,24px)}
+.highschool-grid{max-width:1120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.highschool-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 8px 28px #183a6008}
+.highschool-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--blue);font-size:.78rem;font-weight:800}
+.highschool-card h3{color:var(--navy);font-size:1.08rem;margin:13px 0 7px}
+.highschool-card p{color:var(--muted);font-size:.92rem;margin:0}
+.highschool-note{max-width:1120px;margin:22px 0 0;color:#426487;font-weight:700}
+@media(max-width:760px){.highschool-grid{grid-template-columns:1fr}.highschool-card{padding:22px}}

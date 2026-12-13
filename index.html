@@ -1,57 +1,86 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>簡易計算機</title>
+  <meta name="description" content="吳愷洋的個人簡歷網站，分享我的學習、音樂、籃球與生活經歷。">
+  <title>吳愷洋｜個人簡歷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="calculator" aria-label="簡易計算機">
-    <h1>簡易計算機</h1>
-    <div class="display" id="display" aria-live="polite">0</div>
+  <header class="site-header">
+    <a class="brand" href="#home">KY<span>.</span></a>
+    <button class="menu-toggle" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#about">關於我</a><a href="#skills">技能專長</a><a href="#journey">學習經歷</a><a href="#gallery">生活紀錄</a><a href="#projects">作品集</a>
+    </nav>
+  </header>
 
-    <section class="memory-buttons" aria-label="記憶功能">
-      <button class="memory-btn" onclick="memoryAdd()">M+</button>
-      <button class="memory-btn" onclick="memorySubtract()">M-</button>
-      <button class="memory-btn" onclick="memoryRecall()">MR</button>
-      <button class="memory-btn" onclick="memoryClear()">MC</button>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1>吳愷洋<span class="period">.</span></h1>
+        <p class="hero-role">輔仁大學｜醫學資訊與創新學士學位應用學程</p>
+        <p class="hero-intro">喜歡音樂、熱愛籃球，也正在探索程式設計的可能性。保持好奇，持續學習，讓每一次嘗試都成為成長的一部分。</p>
+        <div class="hero-actions"><a class="button primary" href="#about">認識我</a><a class="button secondary" href="#journey">看看我的經歷</a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-placeholder"><span class="portrait-mark">KY</span><small>個人照片位置</small></div>
+        <div class="float-note">Curious mind<br><strong>Always learning.</strong></div>
+        <div class="blue-orb"></div>
+      </div>
     </section>
 
-    <label class="scientific-label" for="scientificOp">科學計算</label>
-    <select id="scientificOp" class="scientific-select" onchange="applyScientificOp()">
-      <option value="">選擇功能…</option>
-      <option value="sin">sin（正弦，角度）</option>
-      <option value="cos">cos（餘弦，角度）</option>
-      <option value="tan">tan（正切，角度）</option>
-      <option value="log">log（常用對數）</option>
-      <option value="sqrt">√（平方根）</option>
-      <option value="pow">x²（平方）</option>
-    </select>
-
-    <section class="buttons" aria-label="計算機按鈕">
-      <button onclick="clearDisplay()">C</button>
-      <button onclick="calculatePercentage()">%</button>
-      <button onclick="appendToDisplay('/')">÷</button>
-      <button onclick="appendToDisplay('*')">×</button>
-      <button onclick="deleteLast()">←</button>
-      <button onclick="appendToDisplay('7')">7</button>
-      <button onclick="appendToDisplay('8')">8</button>
-      <button onclick="appendToDisplay('9')">9</button>
-      <button onclick="appendToDisplay('-')">−</button>
-      <button onclick="appendToDisplay('4')">4</button>
-      <button onclick="appendToDisplay('5')">5</button>
-      <button onclick="appendToDisplay('6')">6</button>
-      <button onclick="appendToDisplay('+')">+</button>
-      <button onclick="appendToDisplay('1')">1</button>
-      <button onclick="appendToDisplay('2')">2</button>
-      <button onclick="appendToDisplay('3')">3</button>
-      <button class="equals" onclick="calculate()">=</button>
-      <button class="zero" onclick="appendToDisplay('0')">0</button>
-      <button onclick="appendToDisplay('.')">.</button>
+    <section class="section about-section" id="about">
+      <div class="section-heading"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>關於我</h2></div>
+      <div class="about-grid">
+        <div class="about-card"><span class="card-number">01</span><h3>隨和好相處</h3><p>個性隨和，喜歡與朋友交流，也樂於參與團體活動，在合作中認識不同的人與想法。</p></div>
+        <div class="about-card"><span class="card-number">02</span><h3>音樂與表演</h3><p>對音樂有熱忱，擅長音樂，曾在高中成年禮中登台演奏小提琴。</p></div>
+        <div class="about-card"><span class="card-number">03</span><h3>運動與團隊</h3><p>興趣是打籃球，享受與隊友一起練習、合作和挑戰的過程。</p></div>
+      </div>
     </section>
-    <p class="hint">科學計算使用角度制；記憶功能可累加、減去、讀取與清除數值。</p>
+
+    <section class="section skills-section" id="skills">
+      <div class="section-heading"><p class="eyebrow">WHAT I ENJOY & LEARN</p><h2>技能與專長</h2></div>
+      <div class="skill-list">
+        <article class="skill-item"><div class="skill-icon">♫</div><div><h3>音樂與小提琴</h3><p>具音樂專長，曾參與高中成年禮小提琴演出。</p></div><span class="skill-tag">專長</span></article>
+        <article class="skill-item"><div class="skill-icon">Java</div><div><h3>Java 程式設計</h3><p>目前正在學習 Java，持續熟悉基礎語法、程式邏輯與問題解決。</p></div><span class="skill-tag learning">學習中</span></article>
+        <article class="skill-item"><div class="skill-icon">球</div><div><h3>籃球</h3><p>喜歡籃球活動，重視團隊合作與共同努力的過程。</p></div><span class="skill-tag">興趣</span></article>
+      </div>
+    </section>
+
+    <section class="section journey-section" id="journey">
+      <div class="section-heading"><p class="eyebrow">MY JOURNEY</p><h2>學習與活動經歷</h2></div>
+      <div class="timeline">
+        <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-label">高中｜成年禮</p><h3>小提琴演出</h3><p>在高中成年禮活動中演奏小提琴，留下難忘的舞台經驗。</p><div class="photo-slot">成年禮小提琴演出照片</div></article>
+        <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-label">高中｜校園生活</p><h3>籃球與同學時光</h3><p>參與校園籃球活動，享受和同學一起運動、培養默契的時光。</p><div class="photo-slot">高中籃球活動照片</div></article>
+        <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-label">校外參訪</p><h3>企業參訪｜川升股份有限公司</h3><p>透過實地參訪認識企業環境與相關設備，拓展課堂以外的視野。</p><div class="photo-slot">企業參訪照片</div></article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading"><p class="eyebrow">LIFE IN MOMENTS</p><h2>生活紀錄</h2><p class="section-desc">收藏高中生活中的表演、運動與有趣回憶。</p></div>
+      <div class="gallery-grid">
+        <div class="gallery-card gallery-one"><span>01 / MUSIC</span><strong>成年禮小提琴演出</strong></div>
+        <div class="gallery-card gallery-two"><span>02 / CAMPUS</span><strong>校園趣味時光</strong></div>
+        <div class="gallery-card gallery-three"><span>03 / BASKETBALL</span><strong>籃球團隊活動</strong></div>
+        <div class="gallery-card gallery-four"><span>04 / VISIT</span><strong>企業參訪</strong></div>
+      </div>
+      <p class="image-note">照片區目前先保留版位；將你的原始照片加入 assets 資料夾後，即可替換成實際照片。</p>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="section-heading"><p class="eyebrow">THINGS I'VE MADE</p><h2>作品集</h2><p class="section-desc">持續累積課堂作業、練習作品與未來的專題成果。</p></div>
+      <div class="project-card"><div class="project-symbol">⌘</div><div><p class="project-type">PROGRAMMING · LEARNING</p><h3>Java 學習與練習</h3><p>目前正在建立 Java 程式設計基礎，未來會在這裡整理練習成果與作品。</p></div><span class="coming-soon">持續更新</span></div>
+      <div class="project-card"><div class="project-symbol">＋</div><div><p class="project-type">FUTURE PROJECTS</p><h3>更多作品，敬請期待</h3><p>之後會逐步加入課堂專題、個人練習與其他有趣的嘗試。</p></div><span class="coming-soon">規劃中</span></div>
+    </section>
   </main>
-  <script src="script.js"></script>
+
+  <footer class="footer"><a class="brand" href="#home">KY<span>.</span></a><p>吳愷洋的個人簡歷網站</p><a href="#home">回到頂端 ↑</a><small>© 2026 Kai-Yang Wu. All rights reserved.</small></footer>
+  <script src="portfolio.js"></script>
 </body>
 </html>
